@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionnaire de dépenses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>Gestionnaire de dépenses</h1>
+
+    <div class="summary">
+      <div class="card income">
+        <span class="label">Revenus</span>
+        <span class="amount" id="totalIncome">0 €</span>
+      </div>
+      <div class="card expense">
+        <span class="label">Dépenses</span>
+        <span class="amount" id="totalExpense">0 €</span>
+      </div>
+      <div class="card balance">
+        <span class="label">Solde</span>
+        <span class="amount" id="balance">0 €</span>
+      </div>
+    </div>
+
+    <form id="transactionForm" class="transaction-form" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="expense">Dépense</option>
+            <option value="income">Revenu</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="amount">Montant (€) <span class="required">*</span></label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            placeholder="0.00"
+            step="0.01"
+            min="0.01"
+            required
+          >
+          <small class="error" id="amountError"></small>
+        </div>
+
+        <div class="field">
+          <label for="category">Catégorie</label>
+          <select id="category" name="category">
+            <option value="alimentation">Alimentation</option>
+            <option value="transport">Transport</option>
+            <option value="logement">Logement</option>
+            <option value="loisirs">Loisirs</option>
+            <option value="sante">Santé</option>
+            <option value="salaire">Salaire</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date">
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <input
+            type="text"
+            id="description"
+            name="description"
+            placeholder="Ex : Courses Carrefour"
+            maxlength="60"
+          >
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Ajouter</button>
+    </form>
+
+    <div class="toolbar">
+      <select id="filterCategory" class="filter-select">
+        <option value="all">Toutes catégories</option>
+        <option value="alimentation">Alimentation</option>
+        <option value="transport">Transport</option>
+        <option value="logement">Logement</option>
+        <option value="loisirs">Loisirs</option>
+        <option value="sante">Santé</option>
+        <option value="salaire">Salaire</option>
+        <option value="autre">Autre</option>
+      </select>
+
+      <input type="month" id="filterMonth" class="filter-month">
+    </div>
+
+    <div class="chart-container">
+      <h2>Répartition des dépenses</h2>
+      <div id="chart" class="chart"></div>
+    </div>
+
+    <ul id="transactionList" class="transaction-list"></ul>
+
+    <p id="emptyState" class="empty" hidden>Aucune transaction</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
